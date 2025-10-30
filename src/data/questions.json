@@ -1,0 +1,122 @@
+[
+  {
+    "id": "q1",
+    "text": "Bu yıl seni en çok mutlu eden şey neydi?"
+  },
+  {
+    "id": "q2",
+    "text": "Yeni yılda kendine ne dilemek isterdin?"
+  },
+  {
+    "id": "q3",
+    "text": "Seni anlatan bir kelime (ya da emoji) seç."
+  },
+  {
+    "id": "q4",
+    "text": "Bu yıl öğrendiğin ve unutmak istemediğin bir ders neydi?"
+  },
+  {
+    "id": "q5",
+    "text": "Yeni yılda denemek istediğin yepyeni bir şey nedir?"
+  },
+  {
+    "id": "q6",
+    "text": "Geçen yılbaşı gecesinden aklında kalan en komik şey?"
+  },
+  {
+    "id": "q7",
+    "text": "Mükemmel bir yılbaşı gecesi senin için üç kelimeyle nedir?"
+  },
+  {
+    "id": "q8",
+    "text": "Eğer 2025 bir film olsaydı, adı ne olurdu?"
+  },
+  {
+    "id": "q9",
+    "text": "Bu yıl öğrendiğin ve sana \"büyüdüm\" dedirten ders neydi?"
+  },
+  {
+    "id": "q10",
+    "text": "Gelecek yılın kokusu ne olsun isterdin? (Örn: Taze kahve, yağmur sonrası toprak...)"
+  },
+  {
+    "id": "q11",
+    "text": "Yılbaşı ruhunu senin için en iyi anlatan yiyecek veya içecek nedir?"
+  },
+  {
+    "id": "q12",
+    "text": "Bu yılı bir şarkı olarak tarif etseydin bu hangi şarkı olurdu?"
+  },
+  {
+    "id": "q13",
+    "text": "Bu yıl en çok hangi küçük şey için \"iyi ki var\" dedin?"
+  },
+  {
+    "id": "q14",
+    "text": "Bu yıl en çok hangi mevsimde kendini \"canlı\" hissettin?"
+  },
+  {
+    "id": "q15",
+    "text": "Gelecek yıl en çok hangi yeteneğini geliştirmek isterdin?"
+  },
+  {
+    "id": "q16",
+    "text": "Bu yıl hayatına giren veya hayatındaki yeri daha da anlam kazanan birisi oldu mu?"
+  },
+  {
+    "id": "q17",
+    "text": "Bu yıl hangi konuda kendine \"Teşekkür ederim\" demek isterdin?"
+  },
+  {
+    "id": "q18",
+    "text": "Biten bu yılda bırakmak istediğin, yeni yıla taşımayacağın bir alışkanlık veya düşünce nedir?"
+  },
+  {
+    "id": "q19",
+    "text": "Bu yıl seni en çok şaşırtan, \"Bunu hiç beklemiyordum\" dedirten olay neydi?"
+  },
+  {
+    "id": "q20",
+    "text": "Bu yıl karşılaştığın en büyük zorluk neydi ve üstesinden gelirken kendine dair ne öğrendin?"
+  },
+  {
+    "id": "q21",
+    "text": "Yeni yılda ayak basmak istediğin, \"mutlaka görmeliyim\" dediğin bir yer var mı?"
+  },
+  {
+    "id": "q22",
+    "text": "Bu yıl başardığın ve kendine \"Aferin bana!\" dediğin şey neydi?"
+  },
+  {
+    "id": "q23",
+    "text": "Gelecek yıl daha fazla hissetmek istediğin duygu nedir? (Örn: Huzur, heyecan, cesaret...)"
+  },
+  {
+    "id": "q24",
+    "text": "Bu yılın tadı damağında kalsaydı, bu tat ne olurdu? (Acı, tatlı, ekşi, umami?)"
+  },
+  {
+    "id": "q25",
+    "text": "Bu yıl aldığın en iyi risk neydi?"
+  },
+  {
+    "id": "q26",
+    "text": "Yeni yılda kendine ayıracağın ve iple çektiğin basit bir keyif anı nedir? (Örn: Pazar sabahı kahvesi, yalnız başına sinema...)"
+  },
+  {
+    "id": "q27",
+    "text": "Yılın başına kıyasla kendinde fark ettiğin en belirgin değişiklik nedir?"
+  },
+  {
+    "id": "q28",
+    "text": "Gelecek yıl başkaları için yapmak istediğin nazik bir eylem veya bir iyilik hedefin var mı?"
+  },
+  {
+    "id": "q29",
+    "text": "Bu yılın \"en'leri\"ni düşündüğünde, aklına gelen ilk mutlu an nedir?"
+  },
+  {
+    "id": "q30",
+    "text": "Eğer yeni yıl bir kitap olsaydı, türü ne olsun isterdin? (Macera, romantizm, gizem, kişisel gelişim?)"
+  }
+]

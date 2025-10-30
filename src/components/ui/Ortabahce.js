@@ -1,4 +1,4 @@
-// components/Ortabahce.js
+// components/ui/Ortabahce.js
 import TasBina from "@/assets/tasbinakar.svg";
 import Yol from "@/assets/karyol.svg";
 

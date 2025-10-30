@@ -5,8 +5,8 @@ import Logo from "@/assets/logo.svg";
 
 import useWindowSize from '@/hooks/useWindowSize';
 import useSnowflakeImages from '@/hooks/useSnowflakeImages';
-import WebExperience from '@/components/WebExperience';
-import MobileExperience from '@/components/MobileExperience';
+import WebExperience from '@/components/ux/WebExperience';
+import MobileExperience from '@/components/ux/MobileExperience';
 
 export default function Home() {
   const snowflakeImages = useSnowflakeImages();

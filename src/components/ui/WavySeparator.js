@@ -1,4 +1,4 @@
-// components/WavySeparator.js
+// components/ui/WavySeparator.js
 export default function WavySeparator({ color, className = "" }) {
   return (
     <svg

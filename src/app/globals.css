@@ -7,6 +7,16 @@ html, body, #root {
   padding: 0;
 }
 
+html,
+body {
+  overflow-x: hidden;
+  overflow-y: auto; 
+  overscroll-behavior-y: contain; 
+  
+  
+  background-color: var(--color-light-blue); 
+}
+
 :root {
   --color-cream: #F8F7F2;
   --color-brand-red: #D62828;
@@ -15,6 +25,11 @@ html, body, #root {
   --color-light-blue: #AFCBDF;
   --color-brand-orange: #FCA311;
   --color-white: #FFFFFF;
+}
+
+#logo {
+  height: auto !important;
+  width: auto !important;
 }
 
 .font-sans {
