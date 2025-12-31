@@ -1,4 +1,3 @@
-// components/ux/MobileExperience.js
 'use client'
 
 import { AnimatePresence, motion } from "framer-motion";
@@ -9,6 +8,8 @@ import Ortabahce from "@/components/ui/Ortabahce";
 import EntryCard from "@/components/ui/EntryCard";
 import CountdownTimer from "@/components/ui/CountdownTimer";
 import Footer from "@/components/ui/Footer";
+import NewYearCelebration from "@/components/ui/NewYearCelebration";
+import usePhaseManager, { PHASES } from '@/hooks/usePhaseManager';
 import Lottie from "lottie-react";
 import loginAnimation from "@/assets/login.json";
 import drawingAnimation from "@/assets/drawing.json";
@@ -17,6 +18,7 @@ import useSnowflakeImages from "@/hooks/useSnowflakeImages";
 
 export default function MobileExperience({ snowCount }) {
   const snowflakeImages = useSnowflakeImages();
+  const { currentPhase, isLoading } = usePhaseManager();
   const enableIntroSlidesOverride = true; 
   const [hasSeenIntro, setHasSeenIntro] = useState(false);
   const [[page, direction], setPage] = useState([0, 0]);
@@ -34,6 +36,18 @@ export default function MobileExperience({ snowCount }) {
       }
     }
   }, [enableIntroSlidesOverride]);
+
+  if (currentPhase === PHASES.NEW_YEAR) {
+    return <NewYearCelebration snowflakeImages={snowflakeImages} variant="mobile" />;
+  }
+
+  if (isLoading) {
+    return (
+      <div className="w-screen h-screen bg-[var(--color-light-blue)] flex items-center justify-center">
+        <Logo className="w-40 animate-pulse" />
+      </div>
+    );
+  }
 
   const paginate = (newPage) => {
     const nextPage = Math.max(0, Math.min(newPage, 4));

@@ -1,3 +1,4 @@
+@import url('https://api.fontshare.com/v2/css?f[]=switzer@700&display=swap');
 @import "tailwindcss";
 
 html, body, #root {
@@ -10,9 +11,8 @@ html, body, #root {
 html,
 body {
   overflow-x: hidden;
-  overflow-y: auto; 
-  overscroll-behavior-y: contain; 
-  
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
   
   background-color: var(--color-light-blue); 
 }

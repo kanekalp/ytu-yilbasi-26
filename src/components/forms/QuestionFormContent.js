@@ -1,11 +1,11 @@
-// components/forms/QuestionFormContent.js
 'use client'
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Snowfall from 'react-snowfall';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import useSnowflakeImages from '@/hooks/useSnowflakeImages';
+import usePhaseManager, { PHASES } from '@/hooks/usePhaseManager';
 import allQuestions from '@/data/questions.json';
 import Link from 'next/link';
 
@@ -31,8 +31,9 @@ const slideInUp = {
 
 export default function QuestionFormContent() {
   const snowflakeImages = useSnowflakeImages();
-  const router = useRouter();
-  const searchParams = useSearchParams(); 
+  const searchParams = useSearchParams();
+  const { currentPhase } = usePhaseManager();
+  const successMessageRef = useRef(null);
 
   const [selectedQuestions, setSelectedQuestions] = useState([null, null, null]);
   const [answers, setAnswers] = useState(['', '', '']);
@@ -48,6 +49,17 @@ export default function QuestionFormContent() {
     setSelectedQuestions(randomThree);
     setAnswers(['', '', '']);
   };
+
+  const scrollToSuccess = () => {
+    setTimeout(() => {
+        if (successMessageRef.current) {
+        successMessageRef.current.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+        }
+    }, 0);
+    };
 
   useEffect(() => {
     const checkSubmissionStatus = async () => {
@@ -68,9 +80,6 @@ export default function QuestionFormContent() {
         }
 
         console.log("test...");
-        /* try {
-            // ... (backend logic) ...
-        } catch (error) { console.error(...) } */
 
         await new Promise(resolve => setTimeout(resolve, 500));
         const submittedStatus = false;
@@ -94,7 +103,6 @@ export default function QuestionFormContent() {
     const handleResize = () => setSnowCount(calculateSnowCount());
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
 
   const handleSelectChange = (index, event) => {
@@ -142,15 +150,6 @@ export default function QuestionFormContent() {
 
     console.log("zıt erenköy:", submissionData);
 
-    /* try {
-        // ... (API call logic) ...
-        setSubmitted(true); 
-    } catch (error) {
-        // ... (Error handling) ...
-        setIsLoading(false);
-    }
-    */
-
     await new Promise(resolve => setTimeout(resolve, 1500));
     setIsLoading(false);
     setSubmitted(true);
@@ -166,6 +165,49 @@ export default function QuestionFormContent() {
       return allQuestions.filter(q => !selectedIds.includes(q.id));
   };
 
+  if (currentPhase !== PHASES.REGISTRATION) {
+      return (
+          <>
+              <Snowfall
+                  images={snowflakeImages}
+                  snowflakeCount={snowCount}
+                  radius={[3, 10]}
+                  opacity={[0.4, 0.7]}
+                  style={{
+                      position: 'fixed',
+                      width: '100vw',
+                      height: '100vh',
+                      top: 0,
+                      left: 0,
+                      zIndex: 0
+                  }}
+              />
+              <div className="flex-grow flex items-center justify-center relative z-20">
+                  <motion.div
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      className="text-center bg-white/90 backdrop-blur-md rounded-2xl shadow-2xl p-8 sm:p-12 max-w-lg mx-4 border border-white/20"
+                  >
+                      <h2 className="text-3xl sm:text-4xl font-lobster text-[var(--color-brand-red)] mb-4">
+                          Kayıt Süresi Sona Erdi
+                      </h2>
+                      <p className="text-base sm:text-lg text-[var(--color-dark-blue)]/80 mb-8 leading-relaxed">
+                          Kayıt aşaması tamamlandı. Eşleştirmeler yapılıyor, lütfen bekleyin.
+                      </p>
+                      <Link href="/">
+                          <motion.button
+                              whileHover={{ scale: 1.05 }}
+                              whileTap={{ scale: 0.95 }}
+                              className="bg-[var(--color-dark-teal)] text-white font-semibold px-6 py-3 rounded-lg hover:bg-[var(--color-dark-teal)]/90 transition-all shadow-lg"
+                          >
+                              ← Anasayfaya Dön
+                          </motion.button>
+                      </Link>
+                  </motion.div>
+              </div>
+          </>
+      );
+  }
 
   if (checkingSubmission) {
       return (
@@ -219,6 +261,8 @@ export default function QuestionFormContent() {
            <AnimatePresence mode="wait">
              {hasAlreadySubmitted ? (
                <motion.div
+                 ref={successMessageRef}
+                 onAnimationComplete={scrollToSuccess}
                  key="already-submitted"
                  initial={{ opacity: 0, y: 20 }}
                  animate={{ opacity: 1, y: 0 }}
@@ -255,6 +299,8 @@ export default function QuestionFormContent() {
                </motion.div>
              ) : submitted ? (
                <motion.div
+                 ref={successMessageRef}
+                 onAnimationComplete={scrollToSuccess}
                  key="confirmation"
                  initial={{ opacity: 0, y: 20 }}
                  animate={{ opacity: 1, y: 0 }}

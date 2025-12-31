@@ -1,13 +1,12 @@
-// components/ui/CountdownTimer.js
 'use client'
 
 import { useState, useEffect } from 'react';
+import usePhaseManager, { PHASES } from '@/hooks/usePhaseManager';
 
-const targetDate = new Date(2025, 11, 25, 0, 0, 0);
-
-const calculateTimeLeft = () => {
-  const now = new Date();
-  const difference = targetDate - now;
+const calculateTimeLeft = (targetDate, currentTime) => {
+  if (!currentTime) return null;
+  
+  const difference = targetDate - currentTime;
 
   if (difference <= 0) {
     return { days: 0, hours: 0, minutes: 0, seconds: 0, hasEnded: true };
@@ -23,7 +22,9 @@ const calculateTimeLeft = () => {
 };
 
 export default function CountdownTimer({ variant = "web" }) {
-  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
+  const { currentPhase, currentTime, PHASE_DATES } = usePhaseManager();
+  const [timeLeft, setTimeLeft] = useState(null);
+  const [localTime, setLocalTime] = useState(currentTime);
 
   const colors = variant === "web"
     ? { 
@@ -42,14 +43,69 @@ export default function CountdownTimer({ variant = "web" }) {
       };
 
   useEffect(() => {
-    if (timeLeft.hasEnded) return;
+    if (currentTime) {
+      setLocalTime(currentTime);
+    }
+  }, [currentTime]);
+
+  useEffect(() => {
+    if (!localTime || !currentPhase) return;
+
+    let targetDate;
+    
+    switch(currentPhase) {
+      case PHASES.REGISTRATION:
+        targetDate = PHASE_DATES.REGISTRATION_END;
+        break;
+      case PHASES.DRAWING:
+        targetDate = PHASE_DATES.DRAWING_END;
+        break;
+      default:
+        return;
+    }
+
+    setTimeLeft(calculateTimeLeft(targetDate, localTime));
 
     const timer = setInterval(() => {
-      setTimeLeft(calculateTimeLeft());
+      setLocalTime(prev => new Date(prev.getTime() + 1000));
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [timeLeft.hasEnded]);
+  }, [currentPhase, localTime, PHASE_DATES]);
+
+  useEffect(() => {
+    if (!localTime || !currentPhase) return;
+
+    let targetDate;
+    
+    switch(currentPhase) {
+      case PHASES.REGISTRATION:
+        targetDate = PHASE_DATES.REGISTRATION_END;
+        break;
+      case PHASES.DRAWING:
+        targetDate = PHASE_DATES.DRAWING_END;
+        break;
+      default:
+        return;
+    }
+
+    setTimeLeft(calculateTimeLeft(targetDate, localTime));
+  }, [localTime, currentPhase, PHASE_DATES]);
+
+  if (currentPhase === PHASES.WAITING_1 || currentPhase === PHASES.WAITING_2 || currentPhase === PHASES.NEW_YEAR) {
+    return null;
+  }
+
+  if (!timeLeft) return null;
+
+  const getCountdownText = () => {
+    if (currentPhase === PHASES.REGISTRATION) {
+      return timeLeft.hasEnded ? "Kayıt süresi sona erdi!" : "Kayıt için kalan süre:";
+    } else if (currentPhase === PHASES.DRAWING) {
+      return timeLeft.hasEnded ? "Mektup hazırlama süresi sona erdi!" : "Mektup hazırlamak için kalan süre:";
+    }
+    return "";
+  };
 
   const TimerBox = ({ value, label }) => (
     <div className={`flex flex-col items-center justify-center ${colors.boxBg} p-2.5 rounded-lg w-14 h-14 sm:w-16 sm:h-16 backdrop-blur-md shadow-lg`}>
@@ -66,7 +122,7 @@ export default function CountdownTimer({ variant = "web" }) {
     <div className="w-full max-w-lg mx-auto px-4">
       <div className={`${colors.titleBg} backdrop-blur-md rounded-2xl p-4 shadow-xl`}>
         <p className={`font-lobster text-center text-lg sm:text-xl ${colors.title} mb-3`}>
-          {timeLeft.hasEnded ? "Katılım sona erdi!" : "Son katılım için kalan süre:"}
+          {getCountdownText()}
         </p>
         <div className="flex justify-center gap-2 sm:gap-3">
           <TimerBox value={timeLeft.days} label="Gün" />

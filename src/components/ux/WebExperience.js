@@ -1,4 +1,4 @@
-// components/ux/WebExperience.js
+'use client'
 
 import { motion, useReducedMotion } from "framer-motion";
 import Logo from "@/assets/logo.svg";
@@ -8,6 +8,8 @@ import EntryCard from "@/components/ui/EntryCard";
 import CountdownTimer from "@/components/ui/CountdownTimer";
 import Footer from "@/components/ui/Footer";
 import WavySeparator from "@/components/ui/WavySeparator";
+import NewYearCelebration from "@/components/ui/NewYearCelebration";
+import usePhaseManager, { PHASES } from '@/hooks/usePhaseManager';
 
 import Lottie from "lottie-react";
 import loginAnimation from "@/assets/login.json";
@@ -21,6 +23,19 @@ const reveal = {
 
 export default function WebExperience({ snowflakeImages, snowCount }) {
   const shouldReduceMotion = useReducedMotion();
+  const { currentPhase, isLoading } = usePhaseManager();
+
+  if (currentPhase === PHASES.NEW_YEAR) {
+    return <NewYearCelebration snowflakeImages={snowflakeImages} variant="web" />;
+  }
+
+  if (isLoading) {
+    return (
+      <div className="w-screen h-screen bg-[var(--color-light-blue)] flex items-center justify-center">
+        <Logo className="w-40 animate-pulse" />
+      </div>
+    );
+  }
 
   return (
     <main className="overflow-y-auto overflow-x-hidden bg-[var(--color-cream)]">
@@ -107,7 +122,8 @@ export default function WebExperience({ snowflakeImages, snowCount }) {
                     Giriş Yap ve Kendini Tanıt
                   </h2> 
                   <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg font-sans text-[var(--color-dark-blue)]/90 leading-relaxed">
-                    Okul e-postanla giriş yap. Mektup macerana başlamadan önce, sana yazacak kişiye ilham vermesi için 3 soruyu yanıtla. Cevapların eşleştirme sonrası e-posta ile sana iletilecek ve tuvale giriş yapabileceksin.                  </p>
+                    Okul e-postanla giriş yap. Mektup macerana başlamadan önce, sana yazacak kişiye ilham vermesi için 3 soruyu yanıtla. Cevapların eşleştirme sonrası e-posta ile sana iletilecek ve tuvale giriş yapabileceksin.
+                  </p>
                 </div>
               </motion.div>
               
